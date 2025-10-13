@@ -11,6 +11,13 @@ func _ready():
 	if(can_autoplay == true):
 		play("intro")
 
+func get_game_speed() -> void:
+	var game_speed = get_tree().get_first_node_in_group("game_speed")
+	game_speed.playing = true 
+	
+func _on_start() -> void:
+	get_game_speed()
+	
 func _on_animation_finished(anim_name):
 	if(anim_name == "intro"):
 		animated_sprite_2d.play("shine")
@@ -20,14 +27,3 @@ func _on_animation_finished(anim_name):
 		play("outro")
 	if(anim_name == "outro"):
 		start.emit()
-
-func _on_start() -> void:
-	get_game_speed()
-	pass
-	
-func get_game_speed() -> void:
-	var game_speed = get_tree().get_first_node_in_group("game_speed")
-	game_speed.playing = true 
-	
-	
-	
