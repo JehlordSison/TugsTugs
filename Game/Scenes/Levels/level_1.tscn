@@ -209,6 +209,7 @@ position = Vector2(-80, 184)
 script = SubResource("GDScript_cgxkv")
 
 [node name="IntroPlayer" parent="." instance=ExtResource("6_vdub2")]
+can_autoplay = false
 
 [node name="GameInterface" parent="." instance=ExtResource("7_vdub2")]
 
