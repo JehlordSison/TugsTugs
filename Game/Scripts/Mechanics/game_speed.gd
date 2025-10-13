@@ -121,15 +121,6 @@ func force_end_game():
 		track_finished.emit()
 		track_end = true
 
-func fade_out_and_end(fade_duration: float = 1.0):
-	var tween = get_tree().create_tween()
-	tween.tween_property(music, "volume_db", -80, fade_duration)
-	await tween.finished
-	force_end_game()
-
-func stop_music_only():
-	music.stop()
-
 func pause_music():
 	music.stream_paused = true
 
