@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://dntuv8soi5afl"]
+[gd_scene load_steps=55 format=3 uid="uid://dntuv8soi5afl"]
 
 [ext_resource type="Script" uid="uid://cgixqck4uokiw" path="res://Game/Scripts/Entities/Player/player.gd" id="1_1du5w"]
 [ext_resource type="Texture2D" uid="uid://by2fuxccnlblx" path="res://Game/Assets/Entities/Player/sprite.png" id="1_cyq5s"]
@@ -19,6 +19,62 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ulv0d"]
 radius = 14.0357
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vgug"]
+atlas = ExtResource("3_317ww")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erfhm"]
+atlas = ExtResource("3_317ww")
+region = Rect2(64, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cq12"]
+atlas = ExtResource("3_317ww")
+region = Rect2(128, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhhpo"]
+atlas = ExtResource("3_317ww")
+region = Rect2(192, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwg82"]
+atlas = ExtResource("3_317ww")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vixik"]
+atlas = ExtResource("3_317ww")
+region = Rect2(64, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyul8"]
+atlas = ExtResource("3_317ww")
+region = Rect2(128, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvpwi"]
+atlas = ExtResource("3_317ww")
+region = Rect2(192, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ogv2"]
+atlas = ExtResource("3_317ww")
+region = Rect2(256, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dywfq"]
+atlas = ExtResource("3_317ww")
+region = Rect2(320, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rxjh"]
+atlas = ExtResource("3_317ww")
+region = Rect2(384, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrkwh"]
+atlas = ExtResource("3_317ww")
+region = Rect2(448, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpwuq"]
+atlas = ExtResource("3_317ww")
+region = Rect2(512, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn4kw"]
+atlas = ExtResource("3_317ww")
+region = Rect2(576, 384, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qky8a"]
 atlas = ExtResource("3_317ww")
@@ -64,6 +120,18 @@ region = Rect2(256, 0, 64, 64)
 atlas = ExtResource("3_317ww")
 region = Rect2(320, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yg74o"]
+atlas = ExtResource("3_317ww")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prast"]
+atlas = ExtResource("3_317ww")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmusq"]
+atlas = ExtResource("3_317ww")
+region = Rect2(128, 256, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_317ww"]
 atlas = ExtResource("3_317ww")
 region = Rect2(0, 64, 64, 64)
@@ -84,14 +152,68 @@ region = Rect2(0, 192, 64, 64)
 atlas = ExtResource("3_317ww")
 region = Rect2(64, 192, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vadaa"]
+atlas = ExtResource("3_317ww")
+region = Rect2(128, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpux5"]
+atlas = ExtResource("3_317ww")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmqui"]
+atlas = ExtResource("3_317ww")
+region = Rect2(0, 256, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_yj5xo"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vgug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erfhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cq12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhhpo")
+}],
 "loop": true,
 "name": &"dance",
-"speed": 12.0
+"speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwg82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vixik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyul8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvpwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ogv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dywfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrkwh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpwuq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn4kw")
+}],
 "loop": false,
 "name": &"death",
 "speed": 12.0
@@ -146,6 +268,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_yg74o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prast")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmusq")
+}],
+"loop": false,
+"name": &"in_dance",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_317ww")
 }, {
 "duration": 1.0,
@@ -167,7 +303,21 @@ animations = [{
 }],
 "loop": false,
 "name": &"landed",
-"speed": 6.0
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vadaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpux5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmqui")
+}],
+"loop": false,
+"name": &"out_dance",
+"speed": 16.0
 }]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
@@ -186,7 +336,9 @@ texture = ExtResource("1_cyq5s")
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_yj5xo")
-animation = &"jump"
+animation = &"out_dance"
+frame = 2
+frame_progress = 1.0
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_70t3k")
@@ -221,7 +373,7 @@ metadata/_custom_type_script = "uid://glbx01i22rht"
 script = ExtResource("2_ipj5g")
 actor = NodePath("..")
 jump_force = 150
-gravity_force = -780
+gravity_force = -790
 snap_rate = 25
 metadata/_custom_type_script = "uid://cxmfqkuqpxv7r"
 
@@ -257,6 +409,12 @@ stream = ExtResource("14_317ww")
 stream = ExtResource("14_qp60b")
 volume_db = -25.0
 
+[node name="SFX" type="Node" parent="."]
+
+[node name="LateSFX" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("14_qp60b")
+volume_db = -25.0
+
+[connection signal="is_hurt" from="." to="." method="_on_is_hurt"]
 [connection signal="has_input" from="Controls" to="StateMachine/Idle" method="_on_controls_has_input"]
-[connection signal="has_input" from="Controls" to="StateMachine/Dance" method="_on_controls_has_input"]
 [connection signal="has_input" from="Controls" to="QualityPress" method="_on_controls_has_input"]

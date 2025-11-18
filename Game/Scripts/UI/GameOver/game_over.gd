@@ -6,7 +6,7 @@ var combo: int
 
 @export var next_scene: String
 
-func _on_game_speed_track_finished():
+func _on_game_speed_finished() -> void:
 	show()
 
 func _on_retry_button_pressed():

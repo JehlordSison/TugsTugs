@@ -5,6 +5,7 @@ class_name Player_Hop
 
 func EnterState():
 	animation.play("hop")
+	actor.character_physics.gravity_force = -780
 
 func UpdatePhysicsState(_delta: float):
 	if(actor.velocity.y > 0):

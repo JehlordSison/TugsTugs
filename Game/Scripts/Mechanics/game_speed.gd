@@ -23,19 +23,25 @@ func on_count_update(val):
 	reset_count_before_emit = count_before_emit
 	count_before_emit_changed.emit(val)
 
+func _enter_tree() -> void:
+	$Timer.set_wait_time(beat_per_seconds) 
+
 func _ready():
-	beat_per_seconds = 60.0 / song_bpm
+	#print(beat_per_seconds)
+	#beat_per_seconds = 60.0 / song_bpm
 	reset_count_before_emit = count_before_emit
 	
-	# Alternative: Connect to the built-in finished signal
-	connect("finished", on_music_finished)
+func _on_timer_timeout() -> void:
+	print(beat_number, " ",count_before_emit)
+	pass
 
-func _process(delta: float):
+func _process(_delta: float):
+	#print(beat_number, " ",count_before_emit)
 	if music.playing:
 		# Mark that music has started
 		if not music_has_started:
 			music_has_started = true
-			print("Music started!")
+			#print("Music started!")
 			
 		song_position = music.get_playback_position() + AudioServer.get_time_since_last_mix()
 		
@@ -44,7 +50,7 @@ func _process(delta: float):
 			if(song_is_looped == false):
 				track_finished.emit()
 				track_end = true
-				print("Track ending soon!")
+				#print("Track ending soon!")
 		
 		if song_position < previous_song_position:
 			# Song looped, reset beat tracking
@@ -69,16 +75,9 @@ func _process(delta: float):
 		# Music stopped playing - BUT only if it was started before
 		if music_has_started and not track_end:
 			if(song_is_looped == false):
-				print("Music stopped after being started!")
+				#print("Music stopped after being started!")
 				track_finished.emit()
 				track_end = true
-
-func on_music_finished():
-	# Built-in signal for when audio finishes naturally
-	if not track_end:
-		track_finished.emit()
-		track_end = true
-		print("Music finished via signal!")
 
 # Manual control functions
 func start_music():
@@ -86,7 +85,7 @@ func start_music():
 	music.play()
 	music_has_started = true
 	track_end = false  # Reset track end when starting
-	print("Music manually started!")
+	#print("Music manually started!")
 
 func restart_music():
 	"""Restart the music from the beginning"""
@@ -99,7 +98,7 @@ func restart_music():
 	count_before_emit = reset_count_before_emit
 	music.play()
 	music_has_started = true
-	print("Music restarted!")
+	#print("Music restarted!")
 
 func is_music_started() -> bool:
 	"""Check if music has ever been started"""

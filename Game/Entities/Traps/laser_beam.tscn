@@ -1,0 +1,117 @@
+[gd_scene load_steps=15 format=3 uid="uid://7cu6tn6seuv6"]
+
+[ext_resource type="Texture2D" uid="uid://bltbvsfbxibpj" path="res://Game/Assets/Aesthetics/laser.png" id="1_2l7mo"]
+[ext_resource type="Script" uid="uid://sv8d466hsske" path="res://Game/Scripts/Entities/Traps/laser_beam.gd" id="1_s3tmr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3tmr"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(0, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exetu"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(455, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kt3n"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(910, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynnw2"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(1365, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwieq"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(0, 256, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rqpa"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(455, 256, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lsji"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(910, 256, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aoaq4"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(1365, 256, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tymee"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(0, 512, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq27b"]
+atlas = ExtResource("1_2l7mo")
+region = Rect2(455, 512, 455, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trpl2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3tmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exetu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3tmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kt3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kt3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynnw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwieq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rqpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lsji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aoaq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tymee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq27b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3tmr")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2l7mo"]
+size = Vector2(456, 5.5)
+
+[node name="LaserBeam" type="Node2D"]
+script = ExtResource("1_s3tmr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(224, 183)
+sprite_frames = SubResource("SpriteFrames_trpl2")
+autoplay = "default"
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 1)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(228, 187)
+shape = SubResource("RectangleShape2D_2l7mo")
+disabled = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

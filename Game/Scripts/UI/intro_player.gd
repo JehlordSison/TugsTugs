@@ -13,7 +13,7 @@ func _ready():
 
 func get_game_speed() -> void:
 	var game_speed = get_tree().get_first_node_in_group("game_speed")
-	game_speed.playing = true 
+	game_speed.start_music()
 	
 func _on_start() -> void:
 	get_game_speed()

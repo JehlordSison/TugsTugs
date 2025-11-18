@@ -1,30 +1,45 @@
-[gd_scene load_steps=17 format=4 uid="uid://dclek4puxus8l"]
+[gd_scene load_steps=18 format=4 uid="uid://45v8h8mrmrfc"]
 
-[ext_resource type="Texture2D" uid="uid://cejv4244eeipj" path="res://Game/Assets/tile.png" id="1_gv0vm"]
-[ext_resource type="PackedScene" uid="uid://dntuv8soi5afl" path="res://Game/Entities/Player/player.tscn" id="2_r26xp"]
-[ext_resource type="PackedScene" uid="uid://bnb3ds8ordxk4" path="res://Game/Entities/Mechanics/game_speed.tscn" id="3_rporv"]
-[ext_resource type="Texture2D" uid="uid://b6tgqoqfgs712" path="res://Game/Assets/Aesthetics/BG.png" id="3_trfe6"]
-[ext_resource type="Texture2D" uid="uid://babuwg1mr2ips" path="res://Game/Assets/Aesthetics/Notes/notes4.png" id="4_24xl0"]
-[ext_resource type="AudioStream" uid="uid://c6ajn4sb0slu6" path="res://Game/Sounds/the_looming_120.mp3" id="4_r26xp"]
-[ext_resource type="PackedScene" uid="uid://b5i4cg6kwmjfa" path="res://Game/Entities/Mechanics/spawner.tscn" id="5_et8r7"]
-[ext_resource type="PackedScene" uid="uid://b7j1a13blte40" path="res://Game/UI/game_interface.tscn" id="7_viw7k"]
-[ext_resource type="PackedScene" uid="uid://bwjcy6tkuu38t" path="res://Game/UI/GameOver/game_over_screen.tscn" id="8_et8r7"]
-[ext_resource type="PackedScene" uid="uid://bk8r5d1l3re1l" path="res://Game/UI/intro_player.tscn" id="8_viw7k"]
-[ext_resource type="PackedScene" uid="uid://bb8a1nwr0tsk5" path="res://Game/Aesthetics/beat.tscn" id="9_et8r7"]
+[ext_resource type="PackedScene" uid="uid://bnb3ds8ordxk4" path="res://Game/Entities/Mechanics/game_speed.tscn" id="1_24xl0"]
+[ext_resource type="AudioStream" uid="uid://o014lqhlu8b7" path="res://Game/Sounds/the_looming_120N.mp3" id="2_k5oq5"]
+[ext_resource type="PackedScene" uid="uid://bk8r5d1l3re1l" path="res://Game/UI/intro_player.tscn" id="3_3bkdb"]
+[ext_resource type="PackedScene" uid="uid://b7j1a13blte40" path="res://Game/UI/game_interface.tscn" id="4_7l15f"]
+[ext_resource type="PackedScene" uid="uid://bwjcy6tkuu38t" path="res://Game/UI/GameOver/game_over_screen.tscn" id="5_1317c"]
+[ext_resource type="Texture2D" uid="uid://c61x53ikmxfbt" path="res://Game/Assets/Aesthetics/Market.png" id="6_ihe2s"]
+[ext_resource type="Texture2D" uid="uid://4dxdxiit2qm1" path="res://Game/Assets/Aesthetics/Space.png" id="6_k5oq5"]
+[ext_resource type="Texture2D" uid="uid://cejv4244eeipj" path="res://Game/Assets/tile.png" id="7_cayjg"]
+[ext_resource type="PackedScene" uid="uid://dntuv8soi5afl" path="res://Game/Entities/Player/player.tscn" id="8_cxa00"]
+[ext_resource type="Script" uid="uid://cp523v3ibvkyb" path="res://Game/Scripts/Mechanics/camera_shake.gd" id="9_47rwu"]
+[ext_resource type="PackedScene" uid="uid://b5i4cg6kwmjfa" path="res://Game/Entities/Mechanics/spawner.tscn" id="10_80cd4"]
+[ext_resource type="PackedScene" uid="uid://bb8a1nwr0tsk5" path="res://Game/Aesthetics/record_label.tscn" id="11_u5u6a"]
 
-[sub_resource type="GDScript" id="GDScript_rporv"]
+[sub_resource type="GDScript" id="GDScript_wyepm"]
 script/source = "extends Node
 
-func _process(_delta):
-	if(get_parent().beat_number == 32):
+func _on_game_speed_unhandled_tick() -> void:
+	if(get_parent().beat_number == 15):
 		get_parent().update_count = 1
 "
 
-[sub_resource type="Gradient" id="Gradient_k5oq5"]
-colors = PackedColorArray(0, 0.480488, 0.197361, 1, 0, 0.239216, 0.568627, 0.537255)
+[sub_resource type="GDScript" id="GDScript_68gyj"]
+script/source = "extends ParallaxBackground
+
+@onready var parallax_layer_2: Parallax2D = $ParallaxLayer2
+@onready var parallax_layer_3: Parallax2D = $ParallaxLayer3
+@onready var parallax_layer_4: Parallax2D = $ParallaxLayer4
+@onready var parallax_layer_5: Parallax2D = $ParallaxLayer5
+
+func _physics_process(delta: float) -> void:
+	parallax_layer_2.scroll_offset.x += delta
+	parallax_layer_3.scroll_offset.x += delta * 2
+	
+func get_player() -> void:
+	var player: CharacterBody2D = get_tree().get_first_node_in_group(\"player\")
+	
+"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_erpku"]
-texture = ExtResource("1_gv0vm")
+texture = ExtResource("7_cayjg")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -111,7 +126,7 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/2 = SubResource("TileSetAtlasSource_erpku")
 
-[sub_resource type="GDScript" id="GDScript_r26xp"]
+[sub_resource type="GDScript" id="GDScript_cgxkv"]
 script/source = "extends Node
 
 var sequence: Array = [7, 8, 9, 8, 7, 6, 5, 4, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10, 9, 8, 7, -1, 1, 2, 3, 2, 1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, -1, 13, 12, 11, 10, 9, 8, 7, 6, -1, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10]
@@ -123,97 +138,140 @@ func _ready():
 
 [node name="Level2-120" type="Node2D"]
 
-[node name="GameSpeed" parent="." instance=ExtResource("3_rporv")]
-stream = ExtResource("4_r26xp")
-autoplay = false
+[node name="GameSpeed" parent="." instance=ExtResource("1_24xl0")]
+stream = ExtResource("2_k5oq5")
 song_bpm = 120.0
-update_count = 2
 
 [node name="UpdateCount" type="Node" parent="GameSpeed"]
-script = SubResource("GDScript_rporv")
+script = SubResource("GDScript_wyepm")
 
-[node name="Bg" type="Sprite2D" parent="."]
-texture_filter = 1
-texture = ExtResource("3_trfe6")
-centered = false
+[node name="IntroPlayer" parent="." instance=ExtResource("3_3bkdb")]
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
-texture_filter = 1
-position = Vector2(-12, 72)
-texture = ExtResource("4_24xl0")
-explosiveness = 0.02
-direction = Vector2(0, 0)
-spread = 93.49
-gravity = Vector2(0, 100)
-initial_velocity_min = 85.27
-initial_velocity_max = 705.43
-angular_velocity_min = -334.88
-angular_velocity_max = 44.65
-scale_amount_min = 0.0
-scale_amount_max = 4.01
-color_ramp = SubResource("Gradient_k5oq5")
-hue_variation_min = 0.5
-hue_variation_max = 0.5
+[node name="GameInterface" parent="." instance=ExtResource("4_7l15f")]
 
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
-texture_filter = 1
-position = Vector2(468, 72)
-rotation = -2.91023
-texture = ExtResource("4_24xl0")
-explosiveness = 0.02
-direction = Vector2(0, 0)
-spread = 93.49
-gravity = Vector2(0, 100)
-initial_velocity_min = 85.27
-initial_velocity_max = 705.43
-angular_velocity_min = -334.88
-angular_velocity_max = 44.65
-scale_amount_min = 0.0
-scale_amount_max = 4.01
-color_ramp = SubResource("Gradient_k5oq5")
-hue_variation_min = 0.5
-hue_variation_max = 0.5
-
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
-texture_filter = 1
-tile_map_data = PackedByteArray("AAABAAYAAgABAAAAAAACAAYAAgABAAAAAAADAAYAAgABAAAAAAAEAAYAAgABAAAAAAAFAAYAAgABAAAAAAAGAAYAAgABAAAAAAAHAAYAAgABAAAAAAAIAAYAAgABAAAAAAAJAAYAAgABAAAAAAAKAAYAAgABAAAAAAALAAYAAgABAAAAAAAMAAcAAgABAAIAAAALAAcAAgABAAIAAAAKAAcAAgABAAIAAAAJAAcAAgABAAIAAAAIAAcAAgABAAIAAAAHAAcAAgABAAIAAAAGAAcAAgABAAIAAAAFAAcAAgABAAIAAAAEAAcAAgABAAIAAAADAAcAAgABAAIAAAACAAcAAgABAAIAAAABAAcAAgABAAIAAAAAAAYAAgABAAAAAAAAAAcAAgABAAIAAAAMAAYAAgABAAAAAAANAAcAAgABAAIAAAANAAYAAgABAAAAAAAOAAYAAgABAAEAAAAOAAcAAgABAAIAAAAOAAUAAgABAAEAAAAOAAQAAgABAAEAAAAOAAMAAgABAAEAAAAOAAIAAgABAAEAAAAOAAEAAgABAAEAAAAOAAAAAgABAAEAAAAOAP//AgABAAEAAAAOAP7/AgABAAAAAAD//wcAAgABAAIAAAD+/wcAAgABAAIAAAD+/wYAAgABAAEAAAD+/wUAAgABAAEAAAD+/wQAAgABAAEAAAD+/wMAAgABAAEAAAD+/wIAAgABAAEAAAD+/wEAAgABAAEAAAD+/wAAAgABAAAAAAD+//7/AgABAAAAAAD+////AgAAAAIAAAD/////AgACAAIAAAD///7/AgACAAAAAAD//wAAAgACAAEAAAD//wEAAgACAAEAAAD//wIAAgACAAEAAAD//wMAAgACAAEAAAD//wQAAgACAAEAAAD//wUAAgABAAEAAAD//wYAAgABAAEAAAAPAAcAAgACAAIAAAAPAAYAAgACAAEAAAAPAAUAAgACAAEAAAAPAAQAAgACAAEAAAAPAAMAAgACAAEAAAAPAAIAAgACAAEAAAAPAAEAAgACAAEAAAAPAAAAAgACAAEAAAAPAP//AgACAAEAAAAPAP7/AgACAAAAAAA=")
-tile_set = SubResource("TileSet_m417t")
-
-[node name="Player" parent="." instance=ExtResource("2_r26xp")]
-position = Vector2(208, 176)
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(224, 128)
-
-[node name="Beats" type="Node2D" parent="."]
-
-[node name="Spawner" parent="Beats" instance=ExtResource("5_et8r7")]
-position = Vector2(-80, 184)
-
-[node name="Sequence" type="Node" parent="Beats/Spawner"]
-script = SubResource("GDScript_r26xp")
-
-[node name="GameInterface" parent="." instance=ExtResource("7_viw7k")]
-
-[node name="GameOver" parent="." instance=ExtResource("8_et8r7")]
+[node name="GameOver" parent="." instance=ExtResource("5_1317c")]
 visible = false
 next_scene = "res://Game/Scenes/Levels/level_3.tscn"
 
-[node name="IntroPlayer" parent="." instance=ExtResource("8_viw7k")]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_ignore_camera_zoom = true
+script = SubResource("GDScript_68gyj")
 
-[node name="Beat2" parent="." instance=ExtResource("9_et8r7")]
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-30, -26)
+motion_mirroring = Vector2(306, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_filter = 1
+texture = ExtResource("6_k5oq5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 505, 306)
+
+[node name="ParallaxLayer2" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(306, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 306, 505, 306)
+
+[node name="ParallaxLayer3" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(1, 0.9)
+repeat_size = Vector2(306, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 612, 505, 306)
+
+[node name="ParallaxLayer4" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(1, 0.2)
+scroll_offset = Vector2(0, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 918, 505, 306)
+
+[node name="ParallaxLayer5" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.2, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer5"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1224, 505, 306)
+
+[node name="ParallaxLayer6" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-30, -26)
+motion_mirroring = Vector2(314.74, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer6"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1530, 505, 306)
+
+[node name="ParallaxLayer7" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-30, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer7"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 2142, 505, 306)
+
+[node name="ParallaxLayer8" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-30, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer8"]
+texture_filter = 1
+texture = ExtResource("6_ihe2s")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 2448, 505, 306)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAYAAgABAAAAAAACAAYAAgABAAAAAAADAAYAAgABAAAAAAAEAAYAAgABAAAAAAAFAAYAAgABAAAAAAAGAAYAAgABAAAAAAAHAAYAAgABAAAAAAAIAAYAAgABAAAAAAAJAAYAAgABAAAAAAAKAAYAAgABAAAAAAALAAYAAgABAAAAAAAMAAcAAgABAAEAAAALAAcAAgABAAEAAAAKAAcAAgABAAEAAAAJAAcAAgABAAEAAAAIAAcAAgABAAEAAAAHAAcAAgABAAEAAAAGAAcAAgABAAEAAAAFAAcAAgABAAEAAAAEAAcAAgABAAEAAAADAAcAAgABAAEAAAACAAcAAgABAAEAAAABAAcAAgABAAEAAAAAAAYAAgABAAAAAAAAAAcAAgABAAEAAAAMAAYAAgABAAAAAAANAAcAAgABAAEAAAANAAYAAgABAAAAAAAOAAYAAgABAAEAAAAOAAcAAgABAAEAAAAOAAUAAgAAAAEAAAAOAAQAAgAAAAEAAAAOAAMAAgAAAAEAAAAOAAIAAgAAAAEAAAAOAAEAAgAAAAEAAAAOAAAAAgAAAAEAAAD//wcAAgABAAEAAAD+/wcAAgAAAAEAAAD+/wYAAgAAAAEAAAD+/wUAAgAAAAEAAAD+/wQAAgAAAAEAAAD+/wMAAgAAAAEAAAD+/wIAAgAAAAEAAAD+/wEAAgAAAAEAAAD+/wAAAgAAAAEAAAD//wAAAgACAAEAAAD//wEAAgACAAEAAAD//wIAAgACAAEAAAD//wMAAgACAAEAAAD//wQAAgACAAEAAAD//wUAAgACAAEAAAD//wYAAgABAAEAAAAPAAcAAgACAAEAAAAPAAYAAgACAAEAAAAPAAUAAgACAAEAAAAPAAQAAgACAAEAAAAPAAMAAgACAAEAAAAPAAIAAgACAAEAAAAPAAEAAgACAAEAAAAPAAAAAgACAAEAAAD+//7/AgAAAAAAAAD+////AgAAAAEAAAD/////AgACAAEAAAD///7/AgACAAAAAAAPAP//AgACAAEAAAAOAP//AgAAAAEAAAAOAP7/AgAAAAAAAAAPAP7/AgACAAAAAAD+/wgAAgAAAAIAAAD//wgAAgABAAIAAAAAAAgAAgABAAIAAAABAAgAAgABAAIAAAACAAgAAgABAAIAAAADAAgAAgABAAIAAAAEAAgAAgABAAIAAAAFAAgAAgABAAIAAAAGAAgAAgABAAIAAAAHAAgAAgABAAIAAAAIAAgAAgABAAIAAAAJAAgAAgABAAIAAAAKAAgAAgABAAIAAAALAAgAAgABAAIAAAAMAAgAAgABAAIAAAANAAgAAgABAAIAAAAOAAgAAgABAAIAAAAPAAgAAgACAAIAAAA=")
+tile_set = SubResource("TileSet_m417t")
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." instance=ExtResource("8_cxa00")]
+position = Vector2(208, 176)
+
+[node name="Camera2D" type="Camera2D" parent="Player" groups=["camera_shake"]]
+position = Vector2(-211, -177)
+anchor_mode = 0
+limit_left = -56
+limit_top = -50
+limit_right = 512
+limit_bottom = 256
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("9_47rwu")
+
+[node name="Beats" type="Node2D" parent="."]
+
+[node name="Spawner" parent="Beats" instance=ExtResource("10_80cd4")]
+position = Vector2(-80, 184)
+
+[node name="Sequence" type="Node" parent="Beats/Spawner"]
+script = SubResource("GDScript_cgxkv")
+
+[node name="RecordLabel" parent="." instance=ExtResource("11_u5u6a")]
 position = Vector2(412, 36)
+content = "Song by: @SnabischThe Looming! "
 
-[node name="SongTitle" type="Label" parent="Beat2"]
-offset_left = -92.0
-offset_top = -20.0
-offset_right = -23.0
-offset_bottom = 24.0
-theme_override_font_sizes/font_size = 8
-text = "Song by: 
-@Snabisch
-The Looming! "
-horizontal_alignment = 2
-autowrap_mode = 2
-
-[connection signal="track_finished" from="GameSpeed" to="GameOver" method="_on_game_speed_track_finished"]
+[connection signal="finished" from="GameSpeed" to="Player" method="_on_game_speed_finished"]
+[connection signal="unhandled_tick" from="GameSpeed" to="GameSpeed/UpdateCount" method="_on_game_speed_unhandled_tick"]

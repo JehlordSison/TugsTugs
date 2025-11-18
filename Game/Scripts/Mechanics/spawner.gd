@@ -1,15 +1,12 @@
 extends Node2D
+
+@onready var lightning_trap: PackedScene = preload("res://Game/Entities/Traps/lightning.tscn")
+@onready var snap_trap: PackedScene = preload("res://Game/Entities/Traps/snap_trap.tscn")
+@onready var laser_beam: PackedScene = preload("res://Game/Entities/Traps/laser_beam.tscn")
+
 var tiles: Array = [16, 48, 80, 112, 144, 176, 208, 240, 272, 304, 336, 368, 400, 432]
 var current_tile: int 
 @export var sequence: Array = []
-
-#@export var sequence: Array = [
-	#7 ,8 ,9, 8, 7, 6, 7, 8, 9, 8, 
-	#7, 6, 7, 8, 9, 8, 7, 6, 7, 8, 
-	#9, 8, 7, 8, 7, 8, 7, 8, -1, -1, 
-	#9, 8, 7, 6, 5, 6, 5, 6, 5, 4, 
-	#5, 4, 5, 4, 3, 2, 1, 2, 3, 4, 
-	#5, 6, 5, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 5, 6, 5, 7, 8, 7, 8, 9, 8, 9, 8, 7, 8, 7, 8, 6, 5, 6, 5, 4, 5, 4, 5, 3, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 5, 6, 5, 4, 5, 6, 7, 8, 9,10]
 
 # Direction detection variables
 enum Direction { NONE, LEFT, RIGHT }
@@ -80,7 +77,6 @@ func predict_next_direction() -> void:
 				direction_changed.emit(current_direction)
 				#print("Sequence ended, direction: NONE")
 
-
 func direction_to_string(dir: Direction) -> String:
 	match dir:
 		Direction.LEFT:
@@ -117,6 +113,11 @@ func spawn_tile(pos: int) -> void:
 	var tile = ObjectReferences.TILE_FORM.instantiate()
 	get_parent().call_deferred("add_child", tile)
 	tile.global_position = Vector2(pos, global_position.y)
+	
+	#if(randf() < 1):
+		#SpawnLigthning(Vector2(global_position.x,124))
+		#SpawnSnapTrap(global_position)
+		#SpawnLaser()
 
 func tile_forms_exceeded() -> bool:
 	var tile_form_count = get_tree().get_nodes_in_group("tile_forms").size()
@@ -138,3 +139,19 @@ func _on_direction_changed(new_direction):
 			arrow_indicator.play("left")
 		2:
 			arrow_indicator.play("right")
+
+
+#	=====	TRAPS	=====
+func SpawnLigthning(pos: Vector2) -> void:
+	var obj: Node2D = lightning_trap.instantiate()
+	obj.global_position = pos
+	get_parent().add_child(obj)
+	
+func SpawnSnapTrap(pos: Vector2) -> void:
+	var obj: Node2D = snap_trap.instantiate()
+	obj.global_position = pos
+	get_parent().add_child(obj)
+
+func SpawnLaser() -> void:
+	var obj: Node2D = laser_beam.instantiate()
+	get_parent().add_child(obj)

@@ -23,7 +23,9 @@ func GamePause() -> void:
 	get_tree().paused = true
 	
 func GameRestart() -> void:
-	get_tree().reload_current_scene()
+	if(get_tree()):
+		get_tree().reload_current_scene()
+		GamePlaying()
 
 func GameOver()	-> void:
 	pass

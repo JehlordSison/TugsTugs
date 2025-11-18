@@ -1,10 +1,17 @@
-[gd_scene load_steps=17 format=3 uid="uid://btbg3uc81h0je"]
+[gd_scene load_steps=19 format=3 uid="uid://btbg3uc81h0je"]
 
 [ext_resource type="Script" uid="uid://3g803gbd2tcf" path="res://Game/Scripts/Mechanics/beat_form.gd" id="1_600f3"]
 [ext_resource type="Texture2D" uid="uid://dypcxbjj63cna" path="res://Game/Assets/Aesthetics/marker.png" id="2_2tyoe"]
+[ext_resource type="Shader" uid="uid://crdjrypyloixo" path="res://Game/Scripts/Aesthetics/lightning.gdshader" id="2_ldrsl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3am0"]
 size = Vector2(16, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t4lht"]
+shader = ExtResource("2_ldrsl")
+shader_parameter/glow_color = Color(1, 1, 0, 1)
+shader_parameter/glow_intensity = 10.0
+shader_parameter/glow_range = 4.735
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nbf5f"]
 atlas = ExtResource("2_2tyoe")
@@ -110,11 +117,13 @@ script = ExtResource("1_600f3")
 hop_count = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("RectangleShape2D_q3am0")
 
 [node name="Marker" type="AnimatedSprite2D" parent="."]
-self_modulate = Color(0.811765, 1, 0, 1)
+self_modulate = Color(0.811765, 0, 0, 1)
 texture_filter = 1
+material = SubResource("ShaderMaterial_t4lht")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_b5rxe")
 animation = &"Out"

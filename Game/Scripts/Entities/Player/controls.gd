@@ -4,6 +4,7 @@ extends Node
 @onready var input_list_arr: Array = []
 
 @export_category("Controls")
+var can_input: bool = true
 #@export var hold_timer: float = .5
 #var reset_hold_timer: float = hold_timer
 
@@ -16,10 +17,11 @@ func _unhandled_input(_event):
 	
 func key_press() -> void:
 	#if(get_beat_meter().accept_input):
-	for action in ActionList.ACTIONS:
-		if(Input.is_action_just_pressed(action)):
-			move_to(action_direction(ActionList.ACTION_DIRECTIONS[action]))
-			has_input.emit(action_direction(ActionList.ACTION_DIRECTIONS[action]))
+	if(can_input == true):
+		for action in ActionList.ACTIONS:
+			if(Input.is_action_just_pressed(action)):
+				move_to(action_direction(ActionList.ACTION_DIRECTIONS[action]))
+				has_input.emit(action_direction(ActionList.ACTION_DIRECTIONS[action]))
 			
 func action_direction(dir: ActionList.Direction) -> String:
 	return ActionList.Direction.keys()[dir]

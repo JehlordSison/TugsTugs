@@ -1,31 +1,122 @@
-[gd_scene load_steps=17 format=4 uid="uid://b4lhfmiqfa6d6"]
+[gd_scene load_steps=28 format=4 uid="uid://dxb8l8rboqw06"]
 
 [ext_resource type="Texture2D" uid="uid://cejv4244eeipj" path="res://Game/Assets/tile.png" id="1_1pmvm"]
 [ext_resource type="PackedScene" uid="uid://dntuv8soi5afl" path="res://Game/Entities/Player/player.tscn" id="2_uceeo"]
 [ext_resource type="AudioStream" uid="uid://o7ryhyensyhu" path="res://Game/Sounds/the_rise_124.mp3" id="2_xrceb"]
-[ext_resource type="Texture2D" uid="uid://b6tgqoqfgs712" path="res://Game/Assets/Aesthetics/BG.png" id="3_4j7cq"]
 [ext_resource type="PackedScene" uid="uid://bnb3ds8ordxk4" path="res://Game/Entities/Mechanics/game_speed.tscn" id="3_vjfeq"]
-[ext_resource type="Texture2D" uid="uid://babuwg1mr2ips" path="res://Game/Assets/Aesthetics/Notes/notes4.png" id="4_183c3"]
 [ext_resource type="PackedScene" uid="uid://b7j1a13blte40" path="res://Game/UI/game_interface.tscn" id="5_1pmvm"]
 [ext_resource type="PackedScene" uid="uid://b5i4cg6kwmjfa" path="res://Game/Entities/Mechanics/spawner.tscn" id="5_x242j"]
+[ext_resource type="Texture2D" uid="uid://cohykhvksd8hk" path="res://Game/Assets/Aesthetics/Matrix.png" id="6_183c3"]
 [ext_resource type="PackedScene" uid="uid://bwjcy6tkuu38t" path="res://Game/UI/GameOver/game_over_screen.tscn" id="6_uceeo"]
-[ext_resource type="PackedScene" uid="uid://bb8a1nwr0tsk5" path="res://Game/Aesthetics/beat.tscn" id="6_x242j"]
+[ext_resource type="PackedScene" uid="uid://bb8a1nwr0tsk5" path="res://Game/Aesthetics/record_label.tscn" id="6_x242j"]
 [ext_resource type="PackedScene" uid="uid://bk8r5d1l3re1l" path="res://Game/UI/intro_player.tscn" id="7_vjfeq"]
+[ext_resource type="Script" uid="uid://cp523v3ibvkyb" path="res://Game/Scripts/Mechanics/camera_shake.gd" id="9_bipmp"]
+[ext_resource type="Texture2D" uid="uid://b3ljr8djhlprk" path="res://Game/Assets/matrix.png" id="12_bipmp"]
 
-[sub_resource type="GDScript" id="GDScript_1pmvm"]
+[sub_resource type="GDScript" id="GDScript_wyepm"]
 script/source = "extends Node
 
-func _process(_delta):
-	if(get_parent().beat_number == 32):
+func _on_game_speed_unhandled_tick() -> void:
+	if(get_parent().beat_number == 33):
 		get_parent().update_count = 1
 	if(get_parent().beat_number == 64):
 		get_parent().update_count = 2
-	if(get_parent().beat_number == 96):
+	if(get_parent().beat_number == 97):
 		get_parent().update_count = 1
 "
 
-[sub_resource type="Gradient" id="Gradient_bipmp"]
-colors = PackedColorArray(0, 0.480488, 0.197361, 1, 0, 0.239216, 0.568627, 0.537255)
+[sub_resource type="GDScript" id="GDScript_68gyj"]
+script/source = "extends ParallaxBackground
+
+@onready var parallax_layer_2: Parallax2D = $ParallaxLayer2
+@onready var parallax_layer_3: Parallax2D = $ParallaxLayer3
+#@onready var parallax_layer_4: Parallax2D = $ParallaxLayer4
+#@onready var parallax_layer_5: Parallax2D = $ParallaxLayer5
+
+func _physics_process(delta: float) -> void:
+	parallax_layer_2.scroll_offset.y += delta * 5
+	parallax_layer_3.scroll_offset.y += delta * 10
+	pass
+	
+func get_player() -> void:
+	var player: CharacterBody2D = get_tree().get_first_node_in_group(\"player\")
+	
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf41h"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(455, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0h4v"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(910, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gdup"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(1365, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvv84"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(1820, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xr6s"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(2275, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhjc4"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(2730, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trs82"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(3185, 0, 455, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1shlf"]
+atlas = ExtResource("12_bipmp")
+region = Rect2(3640, 0, 455, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ef6n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf41h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0h4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gdup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvv84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xr6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhjc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trs82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1shlf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="GDScript" id="GDScript_bipmp"]
+script/source = "extends AnimatedSprite2D
+
+func _physics_process(delta: float) -> void:
+	var player: CharacterBody2D = get_tree().get_first_node_in_group(\"player\")
+	if player.global_position.x > global_position.x:
+		flip_h = true
+	else:
+		flip_h = false
+"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_erpku"]
 texture = ExtResource("1_1pmvm")
@@ -106,6 +197,82 @@ texture_region_size = Vector2i(32, 32)
 2:2/0/terrains_peering_bit/left_side = 0
 2:2/0/terrains_peering_bit/top_left_corner = 0
 2:2/0/terrains_peering_bit/top_side = 0
+1:4/0 = 0
+1:4/0/terrain_set = 1
+1:4/0/terrain = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:4/0/terrains_peering_bit/right_side = 0
+1:4/0/terrains_peering_bit/bottom_right_corner = 0
+1:4/0/terrains_peering_bit/bottom_side = 0
+1:4/0/terrains_peering_bit/bottom_left_corner = 0
+1:4/0/terrains_peering_bit/left_side = 0
+1:4/0/terrains_peering_bit/top_left_corner = 0
+1:4/0/terrains_peering_bit/top_side = 0
+1:4/0/terrains_peering_bit/top_right_corner = 0
+0:3/0 = 0
+0:3/0/terrain_set = 1
+0:3/0/terrain = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:3/0/terrains_peering_bit/right_side = 0
+0:3/0/terrains_peering_bit/bottom_right_corner = 0
+0:3/0/terrains_peering_bit/bottom_side = 0
+1:3/0 = 0
+1:3/0/terrain_set = 1
+1:3/0/terrain = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:3/0/terrains_peering_bit/right_side = 0
+1:3/0/terrains_peering_bit/bottom_right_corner = 0
+1:3/0/terrains_peering_bit/bottom_side = 0
+1:3/0/terrains_peering_bit/bottom_left_corner = 0
+1:3/0/terrains_peering_bit/left_side = 0
+2:4/0 = 0
+2:4/0/terrain_set = 1
+2:4/0/terrain = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0/terrains_peering_bit/bottom_side = 0
+2:4/0/terrains_peering_bit/bottom_left_corner = 0
+2:4/0/terrains_peering_bit/left_side = 0
+2:4/0/terrains_peering_bit/top_left_corner = 0
+2:4/0/terrains_peering_bit/top_side = 0
+2:5/0 = 0
+2:5/0/terrain_set = 1
+2:5/0/terrain = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:5/0/terrains_peering_bit/left_side = 0
+2:5/0/terrains_peering_bit/top_left_corner = 0
+2:5/0/terrains_peering_bit/top_side = 0
+2:3/0 = 0
+2:3/0/terrain_set = 1
+2:3/0/terrain = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:3/0/terrains_peering_bit/bottom_side = 0
+2:3/0/terrains_peering_bit/bottom_left_corner = 0
+2:3/0/terrains_peering_bit/left_side = 0
+0:4/0 = 0
+0:4/0/terrain_set = 1
+0:4/0/terrain = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:4/0/terrains_peering_bit/right_side = 0
+0:4/0/terrains_peering_bit/bottom_right_corner = 0
+0:4/0/terrains_peering_bit/bottom_side = 0
+0:4/0/terrains_peering_bit/top_side = 0
+0:4/0/terrains_peering_bit/top_right_corner = 0
+0:5/0 = 0
+0:5/0/terrain_set = 1
+0:5/0/terrain = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:5/0/terrains_peering_bit/right_side = 0
+0:5/0/terrains_peering_bit/top_side = 0
+0:5/0/terrains_peering_bit/top_right_corner = 0
+1:5/0 = 0
+1:5/0/terrain_set = 1
+1:5/0/terrain = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:5/0/terrains_peering_bit/right_side = 0
+1:5/0/terrains_peering_bit/left_side = 0
+1:5/0/terrains_peering_bit/top_left_corner = 0
+1:5/0/terrains_peering_bit/top_side = 0
+1:5/0/terrains_peering_bit/top_right_corner = 0
 
 [sub_resource type="TileSet" id="TileSet_m417t"]
 tile_size = Vector2i(32, 32)
@@ -113,105 +280,47 @@ physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+terrain_set_1/mode = 0
+terrain_set_1/terrain_0/name = "Terrain 0"
+terrain_set_1/terrain_0/color = Color(1.61238e-06, 0.460837, 0.26722, 1)
 sources/2 = SubResource("TileSetAtlasSource_erpku")
 
-[sub_resource type="GDScript" id="GDScript_uceeo"]
+[sub_resource type="GDScript" id="GDScript_cgxkv"]
 script/source = "extends Node
 
-
 var sequence: Array = [
-	7 ,8 ,9, 8, 7, 6, 7, 8, 9, 8, 
-	7, 6, 7, 8, 9, 8, 7, 6, 7, 8, 
-	9, 8, 7, 8, 7, 8, 7, 8, -1, -1, 
-	9, 8, 7, 6, 5, 6, 5, 6, 5, 4, 
-	5, 4, 5, 4, 3, 2, 1, 2, 3, 4, 
-	5, 6, 5, 4, 5, 6, 7, 8, 9, 8, 
-	7, 6, 5, 4, 3, 2, 1, 2, 3, 4, 
-	5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 
-	3, 2, 1, 2, 3, 4, 5, 6, 5, 6, 
-	5, 7, 8, 7, 8, 9, 8, 9, 8, 7, 
-	8, 7, 8, 6, 5, 6, 5, 4, 5, 4, 
-	5, 3, 2, 3, 2, 3, 4, 5, 6, 7, 
-	8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 
-	2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 
-	6, 5, 4, 5, 6, 5, 4, 5, 6, 7, 
-	8, 9,10]
+	7,8, 9, 10, 9, 8, 7, 6, 5, 
+	-1, -1, 3, 4, 5, 6, 7, 6, 5, 4, 
+	3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 
+	7, 8, 9, 10, 11, 12, 13, 12, 
+	11, 10, 9, 8, 7, 6, 5, 4, 3, 
+	2, 1, 0, -1, -1, 0, 1, 2, 3, 
+	4, 5, 4, 3, 2, 1, 2, 1,3,4,5,
+	6,7,8,7,8,7,8,9,10,11,10,9,8,7,5,
+	6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 
+	-1, -1, 3, 4, 5, 6, 7, 6, 5, 4, 
+	3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 
+	7, 8, 9, 10, 11, 12, 13, 12, 
+	11, 10, 9, 8, 7, 6, 5, 4, 3, 
+	2, 1, 0, -1, -1, 0, 1, 2, 3, 
+	4, 5, 4, 3, 2, 1, 
+	]
 
-func _ready(): 
+func _ready():
 	get_parent().sequence = sequence
+	
 "
 
-[node name="Level4-140" type="Node2D"]
+[node name="Level4-144" type="Node2D"]
 
 [node name="GameSpeed" parent="." instance=ExtResource("3_vjfeq")]
 stream = ExtResource("2_xrceb")
-autoplay = false
-song_bpm = 124.0
-update_count = 2
+song_bpm = 144.0
 
 [node name="UpdateCount" type="Node" parent="GameSpeed"]
-script = SubResource("GDScript_1pmvm")
+script = SubResource("GDScript_wyepm")
 
-[node name="Bg" type="Sprite2D" parent="."]
-texture_filter = 1
-texture = ExtResource("3_4j7cq")
-centered = false
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
-texture_filter = 1
-position = Vector2(-12, 72)
-texture = ExtResource("4_183c3")
-explosiveness = 0.02
-direction = Vector2(0, 0)
-spread = 93.49
-gravity = Vector2(0, 100)
-initial_velocity_min = 85.27
-initial_velocity_max = 705.43
-angular_velocity_min = -334.88
-angular_velocity_max = 44.65
-scale_amount_min = 0.0
-scale_amount_max = 4.01
-color_ramp = SubResource("Gradient_bipmp")
-hue_variation_min = 0.5
-hue_variation_max = 0.5
-
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
-texture_filter = 1
-position = Vector2(468, 72)
-rotation = -2.91023
-texture = ExtResource("4_183c3")
-explosiveness = 0.02
-direction = Vector2(0, 0)
-spread = 93.49
-gravity = Vector2(0, 100)
-initial_velocity_min = 85.27
-initial_velocity_max = 705.43
-angular_velocity_min = -334.88
-angular_velocity_max = 44.65
-scale_amount_min = 0.0
-scale_amount_max = 4.01
-color_ramp = SubResource("Gradient_bipmp")
-hue_variation_min = 0.5
-hue_variation_max = 0.5
-
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
-texture_filter = 1
-tile_map_data = PackedByteArray("AAABAAYAAgABAAAAAAACAAYAAgABAAAAAAADAAYAAgABAAAAAAAEAAYAAgABAAAAAAAFAAYAAgABAAAAAAAGAAYAAgABAAAAAAAHAAYAAgABAAAAAAAIAAYAAgABAAAAAAAJAAYAAgABAAAAAAAKAAYAAgABAAAAAAALAAYAAgABAAAAAAAMAAcAAgABAAIAAAALAAcAAgABAAIAAAAKAAcAAgABAAIAAAAJAAcAAgABAAIAAAAIAAcAAgABAAIAAAAHAAcAAgABAAIAAAAGAAcAAgABAAIAAAAFAAcAAgABAAIAAAAEAAcAAgABAAIAAAADAAcAAgABAAIAAAACAAcAAgABAAIAAAABAAcAAgABAAIAAAAAAAYAAgABAAAAAAAAAAcAAgABAAIAAAAMAAYAAgABAAAAAAANAAcAAgABAAIAAAANAAYAAgABAAAAAAAOAAYAAgABAAEAAAAOAAcAAgABAAIAAAAOAAUAAgABAAEAAAAOAAQAAgABAAEAAAAOAAMAAgABAAEAAAAOAAIAAgABAAEAAAAOAAEAAgABAAEAAAAOAAAAAgABAAEAAAAOAP//AgABAAEAAAAOAP7/AgABAAAAAAD//wcAAgABAAIAAAD+/wcAAgABAAIAAAD+/wYAAgABAAEAAAD+/wUAAgABAAEAAAD+/wQAAgABAAEAAAD+/wMAAgABAAEAAAD+/wIAAgABAAEAAAD+/wEAAgABAAEAAAD+/wAAAgABAAAAAAD+//7/AgABAAAAAAD+////AgAAAAIAAAD/////AgACAAIAAAD///7/AgACAAAAAAD//wAAAgACAAEAAAD//wEAAgACAAEAAAD//wIAAgACAAEAAAD//wMAAgACAAEAAAD//wQAAgACAAEAAAD//wUAAgABAAEAAAD//wYAAgABAAEAAAAPAAcAAgACAAIAAAAPAAYAAgACAAEAAAAPAAUAAgACAAEAAAAPAAQAAgACAAEAAAAPAAMAAgACAAEAAAAPAAIAAgACAAEAAAAPAAEAAgACAAEAAAAPAAAAAgACAAEAAAAPAP//AgACAAEAAAAPAP7/AgACAAAAAAA=")
-tile_set = SubResource("TileSet_m417t")
-
-[node name="Player" parent="." instance=ExtResource("2_uceeo")]
-position = Vector2(208, 176)
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(224, 128)
-
-[node name="Beats" type="Node2D" parent="."]
-
-[node name="Spawner" parent="Beats" instance=ExtResource("5_x242j")]
-position = Vector2(-80, 184)
-
-[node name="Sequence" type="Node" parent="Beats/Spawner"]
-script = SubResource("GDScript_uceeo")
+[node name="IntroPlayer" parent="." instance=ExtResource("7_vjfeq")]
 
 [node name="GameInterface" parent="." instance=ExtResource("5_1pmvm")]
 
@@ -219,21 +328,92 @@ script = SubResource("GDScript_uceeo")
 visible = false
 next_scene = "res://Game/UI/Menu/menu.tscn"
 
-[node name="IntroPlayer" parent="." instance=ExtResource("7_vjfeq")]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_ignore_camera_zoom = true
+script = SubResource("GDScript_68gyj")
 
-[node name="Beat2" parent="." instance=ExtResource("6_x242j")]
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-30, -26)
+motion_mirroring = Vector2(306, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_filter = 1
+texture = ExtResource("6_183c3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 505, 306)
+
+[node name="ParallaxLayer2" type="Parallax2D" parent="ParallaxBackground"]
+repeat_size = Vector2(0, 505)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+texture_filter = 1
+texture = ExtResource("6_183c3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 306, 505, 306)
+
+[node name="ParallaxLayer3" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(0, 505)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+texture_filter = 1
+texture = ExtResource("6_183c3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 612, 505, 306)
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4"]
+texture_filter = 1
+position = Vector2(-32, -40)
+texture = ExtResource("6_183c3")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 918, 505, 306)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(216, 128)
+sprite_frames = SubResource("SpriteFrames_4ef6n")
+autoplay = "default"
+frame_progress = 0.233672
+script = SubResource("GDScript_bipmp")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD/////AgACAAQAAAD//wAAAgACAAQAAAD//wEAAgACAAQAAAD//wIAAgACAAQAAAD//wMAAgACAAQAAAD//wQAAgACAAQAAAD//wUAAgACAAQAAAD//wYAAgABAAQAAAD//wcAAgABAAQAAAD//wgAAgABAAQAAAD//wkAAgABAAUAAAAAAAgAAgABAAQAAAABAAgAAgABAAQAAAACAAgAAgABAAQAAAADAAgAAgABAAQAAAAEAAgAAgABAAQAAAAFAAgAAgABAAQAAAAGAAgAAgABAAQAAAAHAAgAAgABAAQAAAAIAAgAAgABAAQAAAAJAAgAAgABAAQAAAAKAAgAAgABAAQAAAALAAgAAgABAAQAAAAMAAgAAgABAAQAAAANAAgAAgABAAQAAAANAAkAAgABAAUAAAAMAAkAAgABAAUAAAALAAkAAgABAAUAAAAKAAkAAgABAAUAAAAJAAkAAgABAAUAAAAIAAkAAgABAAUAAAAHAAkAAgABAAUAAAAGAAkAAgABAAUAAAAFAAkAAgABAAUAAAAEAAkAAgABAAUAAAADAAkAAgABAAUAAAACAAkAAgABAAUAAAABAAkAAgABAAUAAAAAAAkAAgABAAUAAAD+/wkAAgABAAUAAAAOAAgAAgABAAQAAAAOAAkAAgABAAUAAAAPAAcAAgABAAQAAAAPAAYAAgABAAQAAAAPAAUAAgABAAQAAAAOAAUAAgAAAAQAAAAOAAQAAgAAAAQAAAAOAAMAAgAAAAQAAAAOAAIAAgAAAAQAAAAOAAEAAgAAAAQAAAAOAAAAAgAAAAQAAAAOAP//AgAAAAQAAAAPAP//AgABAAQAAAAPAAAAAgABAAQAAAAPAAEAAgABAAQAAAAPAAIAAgABAAQAAAAPAAMAAgABAAQAAAAPAAQAAgABAAQAAAAPAAgAAgABAAQAAAAOAAcAAgABAAQAAAAOAAYAAgABAAQAAAAPAAkAAgABAAUAAAD+/wgAAgABAAQAAAD+////AgABAAQAAAD+/wAAAgABAAQAAAD+/wEAAgABAAQAAAD+/wIAAgABAAQAAAD+/wMAAgABAAQAAAD+/wQAAgABAAQAAAD+/wUAAgABAAQAAAD+/wYAAgABAAQAAAD+/wcAAgABAAQAAAD9/wgAAgAAAAQAAAD9/wkAAgAAAAUAAAD9/wcAAgAAAAQAAAD9/wYAAgAAAAQAAAD9/wUAAgAAAAQAAAD9/wQAAgAAAAQAAAD9/wMAAgAAAAQAAAD9/wIAAgAAAAQAAAD9/wEAAgAAAAQAAAD9/wAAAgAAAAQAAAD9////AgAAAAQAAAD+//7/AgABAAMAAAD///7/AgACAAMAAAD9//7/AgAAAAMAAAAOAP7/AgAAAAMAAAAPAP7/AgABAAMAAAAQAP7/AgACAAMAAAAQAP//AgACAAQAAAAQAAAAAgACAAQAAAAQAAEAAgACAAQAAAAQAAIAAgACAAQAAAAQAAMAAgACAAQAAAAQAAQAAgACAAQAAAAQAAUAAgACAAQAAAAQAAYAAgACAAQAAAAQAAcAAgACAAQAAAAQAAgAAgACAAQAAAAQAAkAAgACAAUAAAAAAAYAAgABAAMAAAABAAYAAgABAAMAAAACAAYAAgABAAMAAAADAAYAAgABAAMAAAAFAAYAAgABAAMAAAAEAAYAAgABAAMAAAAGAAYAAgABAAMAAAAHAAYAAgABAAMAAAAIAAYAAgABAAMAAAAJAAYAAgABAAMAAAAKAAYAAgABAAMAAAALAAYAAgABAAMAAAAMAAYAAgABAAMAAAANAAYAAgABAAMAAAANAAcAAgABAAQAAAAMAAcAAgABAAQAAAALAAcAAgABAAQAAAAKAAcAAgABAAQAAAAJAAcAAgABAAQAAAAIAAcAAgABAAQAAAAHAAcAAgABAAQAAAAGAAcAAgABAAQAAAAFAAcAAgABAAQAAAAEAAcAAgABAAQAAAADAAcAAgABAAQAAAACAAcAAgABAAQAAAABAAcAAgABAAQAAAAAAAcAAgABAAQAAAA=")
+tile_set = SubResource("TileSet_m417t")
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." instance=ExtResource("2_uceeo")]
+position = Vector2(208, 176)
+
+[node name="Camera2D" type="Camera2D" parent="Player" groups=["camera_shake"]]
+position = Vector2(-211, -177)
+anchor_mode = 0
+limit_left = -56
+limit_top = -50
+limit_right = 512
+limit_bottom = 256
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("9_bipmp")
+
+[node name="Beats" type="Node2D" parent="."]
+
+[node name="Spawner" parent="Beats" instance=ExtResource("5_x242j")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-80, 184)
+
+[node name="Sequence" type="Node" parent="Beats/Spawner"]
+script = SubResource("GDScript_cgxkv")
+
+[node name="RecordLabel" parent="." instance=ExtResource("6_x242j")]
 position = Vector2(412, 36)
+content = "Song by: @FoxSynergy Recall of theShadows"
 
-[node name="SongTitle" type="Label" parent="Beat2"]
-offset_left = -112.0
-offset_top = -24.0
-offset_right = -23.0
-offset_bottom = 33.0
-theme_override_font_sizes/font_size = 8
-text = "Song by: 
-@FoxSynergy 
-Recall of theShadows"
-horizontal_alignment = 2
-autowrap_mode = 2
-
-[connection signal="track_finished" from="GameSpeed" to="GameOver" method="_on_game_speed_track_finished"]
+[connection signal="finished" from="GameSpeed" to="Player" method="_on_game_speed_finished"]
+[connection signal="unhandled_tick" from="GameSpeed" to="GameSpeed/UpdateCount" method="_on_game_speed_unhandled_tick"]

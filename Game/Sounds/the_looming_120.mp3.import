@@ -3,12 +3,11 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://c6ajn4sb0slu6"
-path="res://.godot/imported/the_looming_120.mp3-8f544b45aafe87888c6ee85a0a84e561.mp3str"
+valid=false
 
 [deps]
 
 source_file="res://Game/Sounds/the_looming_120.mp3"
-dest_files=["res://.godot/imported/the_looming_120.mp3-8f544b45aafe87888c6ee85a0a84e561.mp3str"]
 
 [params]
 

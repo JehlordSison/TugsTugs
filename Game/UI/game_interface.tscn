@@ -216,21 +216,24 @@ _data = {
 [sub_resource type="GDScript" id="GDScript_mmm6m"]
 script/source = "extends Control
 
-
 func _on_resume_button_pressed():
 	hide()
 	GameHandler.GamePlaying()
-	get_game_speed().resume_music
-
-func _on_menu_button_pressed():
-	get_game_speed().force_end_game
-	GameHandler.GameMenu()
-	get_tree().change_scene_to_file(\"res://Game/UI/Menu/menu.tscn\")
+	get_game_speed().resume_music()
 
 func _on_pause_button_pressed():
 	show()
-	get_game_speed().pause_music
+	get_game_speed().pause_music()
 	GameHandler.GamePause()
+	
+func _on_restart_button_pressed() -> void:
+	hide()
+	GameHandler.GameRestart()
+	
+func _on_menu_button_pressed():
+	get_game_speed().stop_music()
+	GameHandler.GameMenu()
+	get_tree().change_scene_to_file(\"res://Game/UI/Menu/menu.tscn\")
 
 func get_game_speed() -> Node:
 	var game_speed = get_tree().get_first_node_in_group(\"game_speed\")
@@ -373,14 +376,23 @@ offset_right = 262.0
 offset_bottom = 143.0
 text = "Resume"
 
-[node name="MenuButton" type="Button" parent="PausePanel"]
+[node name="RestartButton" type="Button" parent="PausePanel"]
 layout_mode = 0
 offset_left = 192.0
 offset_top = 152.0
-offset_right = 262.0
+offset_right = 264.0
 offset_bottom = 183.0
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="PausePanel"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 192.0
+offset_right = 262.0
+offset_bottom = 223.0
 text = "Menu"
 
 [connection signal="pressed" from="PauseButton" to="PausePanel" method="_on_pause_button_pressed"]
 [connection signal="pressed" from="PausePanel/ResumeButton" to="PausePanel" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PausePanel/RestartButton" to="PausePanel" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PausePanel/MenuButton" to="PausePanel" method="_on_menu_button_pressed"]

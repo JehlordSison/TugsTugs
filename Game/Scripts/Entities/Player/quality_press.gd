@@ -66,6 +66,7 @@ func press_quality(input_dir: String) -> String:
 func get_game_speed() -> Node:
 	var game_speed: Node = get_tree().get_first_node_in_group("game_speed")
 	return game_speed
+	
 	# Case 1: No beat is currently active (beat meter not running)
 	#if(is_beat_active == false):
 		#if progress <= 0:

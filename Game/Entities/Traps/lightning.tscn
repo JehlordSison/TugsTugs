@@ -1,0 +1,240 @@
+[gd_scene load_steps=29 format=3 uid="uid://xvhvku6qf5i"]
+
+[ext_resource type="Script" uid="uid://xqrbci1blaso" path="res://Game/Scripts/Entities/Traps/lightning.gd" id="1_ref0p"]
+[ext_resource type="Texture2D" uid="uid://cho4bssj02afx" path="res://Game/Assets/Aesthetics/ligthning_sprite.png" id="1_wttm6"]
+[ext_resource type="Texture2D" uid="uid://mg7ahnqq2p4" path="res://Game/Assets/Aesthetics/cloud.png" id="2_ref0p"]
+[ext_resource type="Shader" uid="uid://crdjrypyloixo" path="res://Game/Scripts/Aesthetics/lightning.gdshader" id="2_seqrl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nsjuc"]
+shader = ExtResource("2_seqrl")
+shader_parameter/glow_color = Color(1, 1, 0, 1)
+shader_parameter/glow_intensity = 6.602
+shader_parameter/glow_range = 7.904
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e64qi"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(0, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c4h7"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(256, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o08h5"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(384, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b14is"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(512, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk5w6"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(640, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmusk"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(0, 184, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trpl2"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(256, 184, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8drr"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(384, 184, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chnj6"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(512, 184, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tyer"]
+atlas = ExtResource("1_wttm6")
+region = Rect2(640, 184, 128, 184)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chnj6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e64qi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c4h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o08h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b14is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk5w6")
+}],
+"loop": false,
+"name": &"Ligthning1",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmusk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trpl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8drr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chnj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tyer")
+}],
+"loop": false,
+"name": &"Ligthning2",
+"speed": 12.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_seqrl"]
+shader = ExtResource("2_seqrl")
+shader_parameter/glow_color = Color(1, 0.305882, 1, 1)
+shader_parameter/glow_intensity = 3.0
+shader_parameter/glow_range = 30.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voavk"]
+atlas = ExtResource("2_ref0p")
+region = Rect2(0, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiffr"]
+atlas = ExtResource("2_ref0p")
+region = Rect2(256, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkrmc"]
+atlas = ExtResource("2_ref0p")
+region = Rect2(384, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eim50"]
+atlas = ExtResource("2_ref0p")
+region = Rect2(512, 0, 128, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deqoo"]
+atlas = ExtResource("2_ref0p")
+region = Rect2(640, 0, 128, 184)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eim50"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voavk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qiffr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkrmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eim50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_deqoo")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_seqrl"]
+resource_name = "Hide"
+length = 0.4
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 4.59479, 3.13834),
+"update": 0,
+"values": [Vector2(0, -48), Vector2(0, -40), Vector2(0, -200)]
+}
+
+[sub_resource type="Animation" id="Animation_wttm6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -200)]
+}
+
+[sub_resource type="Animation" id="Animation_e64qi"]
+resource_name = "Show"
+length = 0.4
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.4, 0.266159),
+"update": 0,
+"values": [Vector2(0, -200), Vector2(0, -48)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7eqtd"]
+_data = {
+&"Hide": SubResource("Animation_seqrl"),
+&"RESET": SubResource("Animation_wttm6"),
+&"Show": SubResource("Animation_e64qi")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ref0p"]
+size = Vector2(16, 20)
+
+[node name="Lightning" type="Node2D"]
+script = ExtResource("1_ref0p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_nsjuc")
+sprite_frames = SubResource("SpriteFrames_chnj6")
+animation = &"Ligthning2"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_seqrl")
+position = Vector2(0, -200)
+sprite_frames = SubResource("SpriteFrames_eim50")
+frame = 4
+frame_progress = 1.0
+offset = Vector2(0, 48)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7eqtd")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 64)
+shape = SubResource("RectangleShape2D_ref0p")
+disabled = true
+debug_color = Color(0.94431, 6.73831e-06, 0.597658, 0.42)
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

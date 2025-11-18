@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3 uid="uid://bq1mup80w21pp"]
+
+[ext_resource type="Script" uid="uid://kbwi3aciwiog" path="res://Game/Scripts/Entities/Traps/snap_trap.gd" id="1_5rpqh"]
+[ext_resource type="Texture2D" uid="uid://b4rfu7qm5x4di" path="res://Game/Assets/Aesthetics/snap_trap.png" id="2_lyabx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4bee"]
+size = Vector2(16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c4h7"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o08h5"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b14is"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8psxs"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dqoh"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rpqh"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyabx"]
+atlas = ExtResource("2_lyabx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6c4h7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c4h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o08h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b14is")
+}],
+"loop": false,
+"name": &"bite",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8psxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dqoh")
+}],
+"loop": true,
+"name": &"caution",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rpqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyabx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[node name="SnapTrap" type="Node2D"]
+script = ExtResource("1_5rpqh")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 8)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_a4bee")
+debug_color = Color(0.939569, 1.15514e-05, 0.618803, 0.42)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_6c4h7")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.867792
+
+[node name="Phase1Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Phase2Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="Phase1Timer" to="." method="_on_phase_1_timer_timeout"]
+[connection signal="timeout" from="Phase2Timer" to="." method="_on_phase_2_timer_timeout"]

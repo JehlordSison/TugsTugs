@@ -194,7 +194,6 @@ position = Vector2(208, 176)
 [node name="GameSpeed" parent="." instance=ExtResource("3_jgko2")]
 stream = ExtResource("4_tk4yo")
 song_is_looped = true
-update_count = 4
 
 [node name="UpdateCount" type="Node" parent="GameSpeed"]
 script = SubResource("GDScript_tk4yo")
@@ -242,5 +241,3 @@ offset_right = 353.0
 offset_bottom = 255.0
 theme_override_font_sizes/font_size = 10
 text = "Time your press on the beat using your beat meter"
-
-[connection signal="track_finished" from="GameSpeed" to="GameOver" method="_on_game_speed_track_finished"]
