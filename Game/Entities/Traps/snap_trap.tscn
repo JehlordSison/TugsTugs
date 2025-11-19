@@ -1,7 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://bq1mup80w21pp"]
+[gd_scene load_steps=14 format=3 uid="uid://bq1mup80w21pp"]
 
 [ext_resource type="Script" uid="uid://kbwi3aciwiog" path="res://Game/Scripts/Entities/Traps/snap_trap.gd" id="1_5rpqh"]
 [ext_resource type="Texture2D" uid="uid://b4rfu7qm5x4di" path="res://Game/Assets/Aesthetics/snap_trap.png" id="2_lyabx"]
+[ext_resource type="AudioStream" uid="uid://d3m1k1c6xg5cw" path="res://Game/Sounds/SFX/snare_trap.mp3" id="3_lyabx"]
+[ext_resource type="AudioStream" uid="uid://qaugxgwp2d84" path="res://Game/Sounds/SFX/trap_set.mp3" id="4_8psxs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a4bee"]
 size = Vector2(16, 24)
@@ -95,15 +97,22 @@ autoplay = "idle"
 frame_progress = 0.713551
 
 [node name="Phase1Timer" type="Timer" parent="."]
-wait_time = 2.0
 one_shot = true
 
 [node name="Phase2Timer" type="Timer" parent="."]
 one_shot = true
 
 [node name="Phase3Timer" type="Timer" parent="."]
-wait_time = 0.75
+wait_time = 0.85
 one_shot = true
+
+[node name="Node" type="Node" parent="."]
+
+[node name="Bite" type="AudioStreamPlayer" parent="Node"]
+stream = ExtResource("3_lyabx")
+
+[node name="SetUp" type="AudioStreamPlayer" parent="Node"]
+stream = ExtResource("4_8psxs")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

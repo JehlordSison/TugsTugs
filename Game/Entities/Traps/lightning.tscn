@@ -1,9 +1,11 @@
-[gd_scene load_steps=29 format=3 uid="uid://xvhvku6qf5i"]
+[gd_scene load_steps=31 format=3 uid="uid://xvhvku6qf5i"]
 
 [ext_resource type="Script" uid="uid://xqrbci1blaso" path="res://Game/Scripts/Entities/Traps/lightning.gd" id="1_ref0p"]
 [ext_resource type="Texture2D" uid="uid://cho4bssj02afx" path="res://Game/Assets/Aesthetics/ligthning_sprite.png" id="1_wttm6"]
 [ext_resource type="Texture2D" uid="uid://mg7ahnqq2p4" path="res://Game/Assets/Aesthetics/cloud.png" id="2_ref0p"]
 [ext_resource type="Shader" uid="uid://crdjrypyloixo" path="res://Game/Scripts/Aesthetics/lightning.gdshader" id="2_seqrl"]
+[ext_resource type="AudioStream" uid="uid://cu8nxtu45tbnu" path="res://Game/Sounds/SFX/lightning.mp3" id="5_nsjuc"]
+[ext_resource type="AudioStream" uid="uid://dilirchqatsyo" path="res://Game/Sounds/SFX/cloud.mp3" id="6_gjalg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nsjuc"]
 shader = ExtResource("2_seqrl")
@@ -235,6 +237,14 @@ position = Vector2(0, 64)
 shape = SubResource("RectangleShape2D_ref0p")
 disabled = true
 debug_color = Color(0.94431, 6.73831e-06, 0.597658, 0.42)
+
+[node name="Node" type="Node" parent="."]
+
+[node name="Lightning" type="AudioStreamPlayer" parent="Node"]
+stream = ExtResource("5_nsjuc")
+
+[node name="Cloud" type="AudioStreamPlayer" parent="Node"]
+stream = ExtResource("6_gjalg")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

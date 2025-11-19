@@ -7,12 +7,15 @@ extends Node2D
 @onready var phase_2_timer: Timer = $Phase2Timer
 @onready var phase_3_timer: Timer = $Phase3Timer
 
+@onready var bite: AudioStreamPlayer = $Node/Bite
+@onready var set_up: AudioStreamPlayer = $Node/SetUp
+
 var has_player: bool
 var player: CharacterBody2D
 
 func _ready() -> void:
 	phase_1_timer.start()
-	pass
+	set_up.play()
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (body is CharacterBody2D):
@@ -45,6 +48,8 @@ func Phase2() -> void:
 	phase_2_timer.stop()
 	collision_shape_2d.set_deferred("disabled", true)
 	animated_sprite_2d.play("bite")
+	if!(bite.playing):
+		bite.play()
 	if(player != null and has_player == true):
 		player.velocity = Vector2.ZERO
 		player.velocity.y -= 200

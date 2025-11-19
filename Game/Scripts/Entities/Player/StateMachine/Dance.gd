@@ -3,9 +3,17 @@ class_name Player_Dance
 
 @onready var animation = $"../../Animation"
 
+@onready var win: AudioStreamPlayer = $"../../SFX/Win"
+
 func EnterState():
+	actor.character_physics.can_move = false
+	actor.character_physics.can_jump = false
+	actor.controls.can_input = false
+	animation.flip_h = false
 	Set_State("Dance")
 	animation.play("dance")
+	if!(win.playing):
+		win.play()
 	await get_tree().create_timer(3).timeout
 	get_game_iover()
 	

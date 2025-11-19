@@ -1,7 +1,44 @@
-[gd_scene load_steps=3 format=3 uid="uid://b7lvf6xusphmw"]
+[gd_scene load_steps=9 format=3 uid="uid://b7lvf6xusphmw"]
 
 [ext_resource type="Script" uid="uid://csqf6r7bjumqn" path="res://Game/Scripts/UI/Credits/credits.gd" id="1_lqqa4"]
 [ext_resource type="Texture2D" uid="uid://c43e1yrj5k1sg" path="res://Game/Assets/UI/bg-overall.png" id="2_oiq6f"]
+[ext_resource type="Texture2D" uid="uid://vvbkb23d5emn" path="res://Game/Assets/Entities/Player/player_animation.png" id="3_kfcdq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye1kv"]
+atlas = ExtResource("3_kfcdq")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68nxs"]
+atlas = ExtResource("3_kfcdq")
+region = Rect2(64, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ek3ai"]
+atlas = ExtResource("3_kfcdq")
+region = Rect2(128, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjnfo"]
+atlas = ExtResource("3_kfcdq")
+region = Rect2(192, 320, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qyukc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ye1kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68nxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ek3ai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjnfo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
 
 [node name="Credits" type="Control"]
 layout_mode = 3
@@ -27,6 +64,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.415686)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(378, 93)
+scale = Vector2(2.89063, 2.89063)
+sprite_frames = SubResource("SpriteFrames_qyukc")
+autoplay = "default"
+frame_progress = 0.777917
 
 [node name="BackButton" type="Button" parent="."]
 layout_mode = 1

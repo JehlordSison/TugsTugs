@@ -17,8 +17,9 @@
 script/source = "extends Node
 
 func _on_game_speed_unhandled_tick() -> void:
-	if(get_parent().beat_number == 15):
+	if(get_parent().beat_number == 35):
 		get_parent().update_count = 1
+	print(get_parent().beat_number)
 "
 
 [sub_resource type="GDScript" id="GDScript_68gyj"]
@@ -129,11 +130,38 @@ sources/2 = SubResource("TileSetAtlasSource_erpku")
 [sub_resource type="GDScript" id="GDScript_cgxkv"]
 script/source = "extends Node
 
-var sequence: Array = [7, 8, 9, 8, 7, 6, 5, 4, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10, 9, 8, 7, -1, 1, 2, 3, 2, 1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, -1, 13, 12, 11, 10, 9, 8, 7, 6, -1, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10]
+var sequence: Array = [
+	7, 8, 9, 10, 
+	9, 8, 7, 6, 
+	5, 6, 5, 6, 
+	7, 8, 9, 10, 
+	-1, 8, 7, 8, 9, 
+	10, 11, 12, 13, 
+	12, 11, 10, 9, 
+	8, 7, 6, 5,
+	4, 3, 2, 1, 
+	-1, 0, 1, 2,
+	3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, -1, 13, 12, 11, 10, 9, 8, 7, 6, -1, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10]
+
+var snares: Array = [4, 9, 24, 25, 35, 47, 57, 61, 83, 85]
+var ligthning: Array = [10, 23, 26, 28, 31, 36, 38, 44, 55, 62, 79, 80, 88, 91, 95]
 
 func _ready():
 	get_parent().sequence = sequence
 	
+func _physics_process(delta: float) -> void:
+	var game_speed: Node = get_tree().get_first_node_in_group(\"game_speed\")
+	
+	if(game_speed.beat_number in snares):
+		get_parent().spawn_snap_trap = true
+	else:
+		get_parent().spawn_snap_trap = false
+		
+	if(game_speed.beat_number in ligthning):
+		get_parent().spawn_light_trap = true
+	else:
+		get_parent().spawn_light_trap = false
+		
 "
 
 [node name="Level2-120" type="Node2D"]

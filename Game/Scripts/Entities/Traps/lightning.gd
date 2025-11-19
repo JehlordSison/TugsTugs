@@ -5,9 +5,13 @@ extends Node2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 
+@onready var lightning_sfx: AudioStreamPlayer = $Node/Lightning
+@onready var cloud_sfx: AudioStreamPlayer = $Node/Cloud
+
 func _ready() -> void:
 	animation_player.play("Show")
-
+	cloud_sfx.play()
+	
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if(anim_name == "Show"):
 		await get_tree().create_timer(0.4).timeout
@@ -19,6 +23,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 				lightning.play("Ligthning1")
 			2:
 				lightning.play("Ligthning2")
+		if(!lightning_sfx.playing):
+			lightning_sfx.play()
 		collision_shape_2d.set_deferred("disabled", false)
 		await get_tree().create_timer(.1).timeout
 		collision_shape_2d.set_deferred("disabled", true)

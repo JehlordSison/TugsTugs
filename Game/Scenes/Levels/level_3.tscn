@@ -16,9 +16,9 @@
 script/source = "extends Node
 
 func _on_game_speed_unhandled_tick() -> void:
-	if(get_parent().beat_number == 46):
+	if(get_parent().beat_number == 48):
 		get_parent().update_count = 1
-	
+	print(get_parent().beat_number)
 "
 
 [sub_resource type="GDScript" id="GDScript_68gyj"]
@@ -218,11 +218,27 @@ var sequence: Array = [
 	7, 6, 5, 4, 3, 4, 5, 6, 7, 8, 9, 
 	10, 11, 12, 13, 12, 11, 10, 9, 8, 
 	7, 6, 5, 4, 3, 2, 3, 4, 5, 6, 7, 
-	8, 9, 10, 11, 12, 13, -1, 13, 12]
+	8, 9, 10, 11, 12, 13, -1, 13, 12,12, 13, -1, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10, 9, 8, 7, 6, 5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, -1, 0, 1, 2, 3, 2, 1, 0, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7]
 	
+var snares: Array = [11, 19, 27, 45, 52, 71, 80, 81, 83, 87, 90, 99, 102, 106, 110]
+var ligthning: Array = [2, 12, 22, 24, 26, 28, 42, 57, 62, 63, 70, 74, 78, 94, 98]
+
 func _ready():
 	get_parent().sequence = sequence
 	
+func _physics_process(delta: float) -> void:
+	var game_speed: Node = get_tree().get_first_node_in_group(\"game_speed\")
+	
+	if(game_speed.beat_number in snares):
+		get_parent().spawn_snap_trap = true
+	else:
+		get_parent().spawn_snap_trap = false
+		
+	if(game_speed.beat_number in ligthning):
+		get_parent().spawn_light_trap = true
+	else:
+		get_parent().spawn_light_trap = false
+		
 "
 
 [node name="Level3-140" type="Node2D"]

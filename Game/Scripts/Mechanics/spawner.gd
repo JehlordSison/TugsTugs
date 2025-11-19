@@ -16,6 +16,9 @@ signal direction_changed(new_direction: Direction)
 
 @onready var arrow_indicator = $ArrowIndicator
 
+var spawn_snap_trap: bool = false
+var spawn_light_trap: bool = false
+
 func _ready():
 	get_game_speed()
 
@@ -40,7 +43,6 @@ func move_to(pos: int) -> void:
 	await tween.finished
 	spawn_tile(tiles[pos])
 	sequence.remove_at(0)
-	
 	# Update previous tile index after moving
 	previous_tile_index = pos
 	
@@ -115,8 +117,9 @@ func spawn_tile(pos: int) -> void:
 	tile.global_position = Vector2(pos, global_position.y)
 	
 	#if(randf() < 1):
-		#SpawnLigthning(Vector2(global_position.x,124))
-		#SpawnSnapTrap(global_position)
+	
+	SpawnLigthning(Vector2(global_position.x,124))
+	SpawnSnapTrap(global_position)
 		#SpawnLaser()
 
 func tile_forms_exceeded() -> bool:
@@ -143,14 +146,16 @@ func _on_direction_changed(new_direction):
 
 #	=====	TRAPS	=====
 func SpawnLigthning(pos: Vector2) -> void:
-	var obj: Node2D = lightning_trap.instantiate()
-	obj.global_position = pos
-	get_parent().add_child(obj)
+	if(spawn_light_trap):
+		var obj: Node2D = lightning_trap.instantiate()
+		obj.global_position = pos
+		get_parent().add_child(obj)
 	
 func SpawnSnapTrap(pos: Vector2) -> void:
-	var obj: Node2D = snap_trap.instantiate()
-	obj.global_position = pos
-	get_parent().add_child(obj)
+	if(spawn_snap_trap):
+		var obj: Node2D = snap_trap.instantiate()
+		obj.global_position = pos
+		get_parent().add_child(obj)
 
 func SpawnLaser() -> void:
 	var obj: Node2D = laser_beam.instantiate()

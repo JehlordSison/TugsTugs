@@ -2,6 +2,7 @@ extends States
 class_name Player_Death
 
 @onready var animation = $"../../Animation"
+@onready var death: AudioStreamPlayer = $"../../SFX/Death"
 
 func EnterState():
 	get_camera_shake()
@@ -11,6 +12,8 @@ func EnterState():
 	actor.controls.can_input = false
 	actor.get_game_speed().pause_music()
 	animation.play("death")
+	if(!death.playing):
+		death.play()
 	await get_tree().create_timer(.2).timeout
 	actor.character_physics.enable_gravity = false
 	actor.velocity = Vector2.ZERO
